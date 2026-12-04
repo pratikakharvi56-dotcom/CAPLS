@@ -1,0 +1,608 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>CAPLS | Smart Personalized Learning</title><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: #EAEAFF;
+    color: #29265F;
+    overflow-x: hidden;
+}
+
+/* NAVIGATION */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 8%;
+    background: rgba(224,222,255,.94);
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 5px 25px rgba(70,60,150,.12);
+}
+
+.logo {
+    font-size: 30px;
+    font-weight: 800;
+    color: #5847D8;
+}
+
+.logo span {
+    color: #E65CBA;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #393568;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #A044D5;
+    transform: translateY(-3px);
+}
+
+.nav-btn {
+    padding: 12px 24px;
+    border-radius: 30px;
+    background: linear-gradient(110deg,#5549DF,#A34FE0);
+    color: white !important;
+    box-shadow: 0 6px 20px #8870E080;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 660px;
+    padding: 85px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 45px;
+    background: linear-gradient(120deg,#E4E2FF,#DCEBFF,#F0DFFF);
+}
+
+.hero-content {
+    max-width: 620px;
+    animation: slideIn 1s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+.badge {
+    display: inline-block;
+    padding: 11px 22px;
+    background: #D4CCFF;
+    color: #5842B7;
+    border-radius: 30px;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(40px,5vw,64px);
+    line-height: 1.12;
+    margin-bottom: 25px;
+    color: #29265F;
+}
+
+.gradient-text {
+    background: linear-gradient(100deg,#594BE0,#A345D9,#E45DAE);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #65628C;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+}
+
+.buttons {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 29px;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: 700;
+    transition: .35s;
+}
+
+.primary {
+    color: white;
+    background: linear-gradient(110deg,#594BE0,#A345D9,#E45DAE);
+    box-shadow: 0 8px 25px #8060D977;
+}
+
+.primary:hover {
+    transform: translateY(-6px) scale(1.04);
+    box-shadow: 0 14px 30px #8060D999;
+}
+
+.secondary {
+    background: #D9D7FF;
+    color: #5545CB;
+    border: 2px solid #BDB4FF;
+}
+
+.secondary:hover {
+    background: #6652DC;
+    color: white;
+    transform: translateY(-5px);
+}
+
+/* HERO IMAGE */
+
+.hero-visual {
+    width: 43%;
+    min-width: 300px;
+    position: relative;
+    animation: float 5s ease-in-out infinite;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 420px;
+    object-fit: cover;
+    border-radius: 35px;
+    border: 8px solid #D4CEFF;
+    box-shadow: 0 20px 45px #6555B655;
+}
+
+.floating-card {
+    position: absolute;
+    bottom: 25px;
+    left: -35px;
+    padding: 17px 23px;
+    background: #D6D0FF;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px #6555B644;
+    font-weight: 700;
+    color: #5545CB;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* COMMON SECTION */
+
+.section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 38px;
+    color: #302B73;
+    margin-bottom: 15px;
+}
+
+.section-subtitle {
+    color: #706C9B;
+    font-size: 17px;
+    margin-bottom: 45px;
+}
+
+/* FEATURE CARDS */
+
+.features {
+    background: linear-gradient(130deg,#DCDFFF,#EBDFFF);
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg,#D4D7FF,#E7D8FF);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px #6455A522;
+    transition: .4s;
+    text-align: left;
+}
+
+.feature-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 18px 35px #6455A544;
+}
+
+.feature-card img {
+    width: 100%;
+    height: 205px;
+    object-fit: cover;
+    display: block;
+}
+
+.feature-content {
+    padding: 25px;
+}
+
+.feature-content h3 {
+    color: #5545CB;
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.feature-content p {
+    color: #66628D;
+    line-height: 1.7;
+}
+
+/* HOW IT WORKS */
+
+.working {
+    background: linear-gradient(120deg,#E5E1FF,#D7E8FF);
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.step-card {
+    padding: 35px 25px;
+    border-radius: 22px;
+    background: #D4D7FF;
+    transition: .3s;
+}
+
+.step-card:hover {
+    transform: scale(1.04);
+    background: #CEC8FF;
+}
+
+.step-number {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: linear-gradient(120deg,#5749D9,#B04DDC);
+    color: white;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.step-card h3 {
+    color: #5142C3;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #69658D;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.about {
+    display: flex;
+    align-items: center;
+    gap: 45px;
+    text-align: left;
+    background: #E5DFFF;
+}
+
+.about img {
+    width: 45%;
+    height: 320px;
+    object-fit: cover;
+    border-radius: 28px;
+    box-shadow: 0 15px 35px #6252A644;
+}
+
+.about-content h2 {
+    font-size: 36px;
+    color: #393078;
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    color: #69658D;
+    font-size: 17px;
+    line-height: 1.9;
+}
+
+/* CALL TO ACTION */
+
+.cta {
+    text-align: center;
+    padding: 80px 8%;
+    background: linear-gradient(120deg,#5549D8,#8851DC,#C65ACB);
+    color: white;
+}
+
+.cta h2 {
+    font-size: 36px;
+    margin-bottom: 18px;
+}
+
+.cta p {
+    font-size: 17px;
+    margin-bottom: 30px;
+    color: #F0E9FF;
+}
+
+.cta .btn {
+    background: #DED8FF;
+    color: #5140BF;
+}
+
+.cta .btn:hover {
+    transform: translateY(-5px);
+    background: white;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    text-align: center;
+    background: #D3D1FA;
+    color: #504A83;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px) {
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-visual {
+        width: 90%;
+    }
+
+    .buttons {
+        justify-content: center;
+    }
+
+    .feature-container,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .about {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about img {
+        width: 100%;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .floating-card {
+        left: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero-visual img {
+        height: 280px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+</style></head><body><!-- NAVIGATION --><nav class="navbar"><div class="logo">CAP<span>LS</span></div>
+
+<div class="nav-links">
+    <a href="/">Home</a>
+    <a href="#features">Features</a>
+    <a href="#working">How It Works</a>
+    <a href="#about">About</a>
+    <a href="/login">Login</a>
+    <a href="/register" class="nav-btn">Get Started</a>
+</div>
+
+</nav><!-- HERO --><section class="hero"><div class="hero-content">
+
+    <div class="badge">✦ SMART AI-POWERED EDUCATION</div>
+
+    <h1>
+        Learn Smarter.<br>
+        Grow <span class="gradient-text">Better.</span>
+    </h1>
+
+    <h2 style="font-size:25px;margin-bottom:18px;color:#5146B5;">
+        Context-Aware Personalized Learning System
+    </h2>
+
+    <p>
+        An intelligent learning platform that analyses student
+        information, quiz performance and learning conditions
+        to predict learning outcomes and provide personalized
+        study recommendations.
+    </p>
+
+    <div class="buttons">
+        <a href="/register" class="btn primary">Get Started →</a>
+        <a href="/login" class="btn secondary">Student Login</a>
+    </div>
+
+</div>
+
+<div class="hero-visual">
+
+    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000"
+         alt="Students learning together">
+
+    <div class="floating-card">
+        🎓 Smart Personalized Learning
+    </div>
+
+</div>
+
+</section><!-- FEATURES --><section class="section features" id="features"><h2 class="section-title">Explore Our Features</h2>
+
+<p class="section-subtitle">
+    Intelligent learning tools designed to support students.
+</p>
+
+<div class="feature-container">
+
+    <div class="feature-card">
+
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800"
+             alt="Artificial intelligence">
+
+        <div class="feature-content">
+            <h3>Machine Learning Analysis</h3>
+            <p>
+                Logistic Regression analyses student details
+                and predicts their learning outcomes.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=800"
+             alt="Student writing and taking quiz">
+
+        <div class="feature-content">
+            <h3>Interactive Quiz</h3>
+            <p>
+                Students answer interactive questions and
+                automatically receive their quiz score.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="feature-card">
+
+        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800"
+             alt="Performance analytics">
+
+        <div class="feature-content">
+            <h3>Learning Recommendations</h3>
+            <p>
+                Provides recommended content, difficulty
+                levels and personalized study suggestions.
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+</section><!-- HOW IT WORKS --><section class="section working" id="working"><h2 class="section-title">How CAPLS Works</h2>
+
+<p class="section-subtitle">
+    A simple process for personalized learning.
+</p>
+
+<div class="steps">
+
+    <div class="step-card">
+        <div class="step-number">01</div>
+        <h3>Student Information</h3>
+        <p>
+            Students enter their academic details
+            and learning preferences.
+        </p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">02</div>
+        <h3>ML Prediction</h3>
+        <p>
+            The trained Logistic Regression model
+            predicts the learning outcome.
+        </p>
+    </div>
+
+    <div class="step-card">
+        <div class="step-number">03</div>
+        <h3>Recommendations</h3>
+        <p>
+            Students receive learning content,
+            difficulty levels and study suggestions.
+        </p>
+    </div>
+
+</div>
+
+</section><!-- ABOUT --><section class="section about" id="about"><img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=1000"
+     alt="Student working with laptop">
+
+<div class="about-content">
+
+    <h2>About CAPLS</h2>
+
+    <p>
+        Context-Aware Personalized Learning System is a
+        machine-learning-based educational project designed
+        to understand student learning conditions.
+        It considers academic performance, attendance,
+        study habits, learning preferences and quiz scores
+        to predict learning outcomes and provide
+        personalized study recommendations.
+    </p>
+
+</div>
+
+</section><!-- CTA --><section class="cta"><h2>Ready to Start Learning Smarter?</h2>
+
+<p>
+    Explore personalized learning with CAPLS.
+</p>
+
+<a href="/register" class="btn">Create Student Account →</a>
+
+</section><!-- FOOTER --><footer><p>© 2026 CAPLS | Context-Aware Personalized Learning System</p>
+
+</footer></body>
+</html>

@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CAPLS | Smart Learning Dashboard</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f4f5fb;
+    color: #252b45;
+}
+
+header {
+    background: linear-gradient(110deg, #172554, #4338ca, #6d28d9);
+    color: white;
+    padding: 22px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #a5f3fc;
+}
+
+.header-text {
+    font-size: 13px;
+    color: #ddd6fe;
+    margin-top: 4px;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.header-badge {
+    background: rgba(255,255,255,.15);
+    padding: 10px 17px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.logout-btn {
+    background: white;
+    color: #4338ca;
+    padding: 10px 18px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.hero {
+    background: linear-gradient(120deg, #312e81, #6d28d9);
+    border-radius: 20px;
+    padding: 35px;
+    color: white;
+    margin-bottom: 25px;
+    box-shadow: 0 12px 30px rgba(67,56,202,.2);
+}
+
+.hero h1 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    color: #e0e7ff;
+    line-height: 1.7;
+    max-width: 650px;
+}
+
+.hero-tag {
+    display: inline-block;
+    margin-bottom: 15px;
+    background: rgba(255,255,255,.16);
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 27px;
+}
+
+.stat-card {
+    background: white;
+    padding: 22px;
+    border-radius: 15px;
+    border: 1px solid #e8e9f3;
+    box-shadow: 0 4px 14px rgba(30,41,59,.04);
+}
+
+.stat-icon {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.stat-card h3 {
+    font-size: 15px;
+    color: #64748b;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    font-size: 14px;
+    font-weight: 700;
+    color: #4338ca;
+}
+
+.section-title {
+    font-size: 22px;
+    margin: 25px 0 17px;
+    color: #24244b;
+}
+
+.card {
+    background: white;
+    border-radius: 17px;
+    padding: 28px;
+    box-shadow: 0 5px 20px rgba(30,41,59,.05);
+    border: 1px solid #e8e9f3;
+}
+
+.card-heading {
+    margin-bottom: 23px;
+}
+
+.card-heading h2 {
+    font-size: 21px;
+    margin-bottom: 7px;
+}
+
+.card-heading p {
+    color: #718096;
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+label {
+    display: block;
+    font-weight: 650;
+    font-size: 13px;
+    margin-bottom: 9px;
+    color: #374151;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9ddec;
+    border-radius: 9px;
+    background: #fafbff;
+    font-size: 14px;
+    color: #30364d;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99,102,241,.12);
+}
+
+input[readonly] {
+    background: #eef2ff;
+    color: #4338ca;
+    font-weight: bold;
+}
+
+.quiz-box {
+    margin: 25px 0;
+    padding: 23px;
+    border-radius: 14px;
+    background: linear-gradient(110deg, #eef2ff, #f5f3ff);
+    border: 1px solid #ddd6fe;
+}
+
+.quiz-box h3 {
+    margin-bottom: 8px;
+    color: #3730a3;
+}
+
+.quiz-box p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.quiz-btn {
+    display: inline-block;
+    text-decoration: none;
+    background: #4f46e5;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 9px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.quiz-btn:hover {
+    background: #3730a3;
+    transform: translateY(-2px);
+}
+
+.predict-btn {
+    width: 100%;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    color: white;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #4338ca, #7c3aed);
+    cursor: pointer;
+    transition: .2s;
+}
+
+.predict-btn:hover {
+    opacity: .92;
+    transform: translateY(-2px);
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+    margin-top: 20px;
+}
+
+.info-card {
+    background: white;
+    border: 1px solid #e8e9f3;
+    padding: 20px;
+    border-radius: 14px;
+}
+
+.info-card h3 {
+    font-size: 15px;
+    margin: 10px 0;
+}
+
+.info-card p {
+    font-size: 13px;
+    color: #718096;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    color: #8490a5;
+    padding: 30px 15px;
+    font-size: 13px;
+}
+
+@media(max-width:700px) {
+    .grid, .stats, .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 25px;
+    }
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <div>
+        <div class="logo">CAP<span>LS</span></div>
+        <div class="header-text">
+            AI-Powered Personalized Learning Platform
+        </div>
+    </div>
+
+    <div class="header-actions">
+
+        <div class="header-badge">
+            ✦ Welcome, {{ student_name }}!
+        </div>
+
+        <a href="/logout" class="logout-btn">
+            Logout
+        </a>
+
+    </div>
+
+</header>
+
+<div class="container">
+
+    <section class="hero">
+
+        <div class="hero-tag">
+            ✦ PERSONALIZED EDUCATION WITH AI
+        </div>
+
+        <h1>Welcome to Your Learning Space 👋</h1>
+
+        <p>
+            Discover your learning progress with machine learning.
+            Complete your quiz, explore personalized content and
+            receive recommendations based on your learning profile.
+        </p>
+
+    </section>
+
+    <section class="stats">
+
+        <div class="stat-card">
+            <div class="stat-icon">🧠</div>
+            <h3>AI Prediction</h3>
+            <p>Machine Learning</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">📝</div>
+            <h3>Interactive Quiz</h3>
+            <p>10 Questions</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🎯</div>
+            <h3>Smart Recommendations</h3>
+            <p>Personalized Learning</p>
+        </div>
+
+    </section>
+
+    <h2 class="section-title">
+        📚 Student Learning Profile
+    </h2>
+
+    <section class="card">
+
+        <div class="card-heading">
+            <h2>Enter Your Learning Details</h2>
+            <p>
+                Complete all fields to receive your learning outcome prediction.
+            </p>
+        </div>
+
+        <form action="/predict" method="POST" id="studentForm">
+
+            <div class="grid">
+
+                <div>
+                    <label>📖 Subject</label>
+                    <select name="subject" required>
+                        <option value="">Select Subject</option>
+                        <option>Mathematics</option>
+                        <option>Science</option>
+                        <option>Computer Science</option>
+                        <option>English</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>📊 Previous Score</label>
+                    <input type="number" name="previous_score"
+                    min="0" max="100" step="any" required>
+                </div>
+
+                <div>
+                    <label>📅 Attendance Rate (%)</label>
+                    <input type="number" name="attendance_rate"
+                    min="0" max="100" step="any" required>
+                </div>
+
+                <div>
+                    <label>⏱️ Study Time (Minutes)</label>
+                    <input type="number" name="study_time_minutes"
+                    min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>🎨 Learning Style</label>
+                    <select name="learning_style" required>
+                        <option value="">Select Learning Style</option>
+                        <option>Visual</option>
+                        <option>Auditory</option>
+                        <option>Reading/Writing</option>
+                        <option>Kinesthetic</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>🕒 Time of Day</label>
+                    <select name="time_of_day" required>
+                        <option value="">Select Time</option>
+                        <option>Morning</option>
+                        <option>Afternoon</option>
+                        <option>Evening</option>
+                        <option>Night</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>🌐 Internet Quality</label>
+                    <select name="internet_quality" required>
+                        <option value="">Select Quality</option>
+                        <option>Good</option>
+                        <option>Average</option>
+                        <option>Poor</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>😊 Mood</label>
+                    <select name="mood" required>
+                        <option value="">Select Mood</option>
+                        <option>Happy</option>
+                        <option>Neutral</option>
+                        <option>Stressed</option>
+                        <option>Motivated</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>🔔 Distractions</label>
+                    <input type="number" name="distractions"
+                    min="0" step="any" required>
+                </div>
+
+                <div>
+                    <label>📈 Difficulty Level</label>
+                    <select name="difficulty_level" required>
+                        <option value="">Select Difficulty</option>
+                        <option>Easy</option>
+                        <option>Medium</option>
+                        <option>Hard</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>🎬 Content Type</label>
+                    <select name="content_type" required>
+                        <option value="">Select Content</option>
+                        <option>Video</option>
+                        <option>Text</option>
+                        <option>Quiz</option>
+                        <option>Interactive</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>🏆 Quiz Score (%)</label>
+                    <input type="number" name="quiz_score"
+                    id="quiz_score" min="0" max="100"
+                    step="any" readonly required
+                    placeholder="Complete quiz first">
+                </div>
+
+            </div>
+
+            <div class="quiz-box">
+
+                <h3>📝 Test Your Knowledge</h3>
+
+                <p>
+                    Take the 10-question interactive quiz and
+                    transfer your score automatically to your learning profile.
+                </p>
+
+                <a href="/quiz" class="quiz-btn">
+                    Start Interactive Quiz →
+                </a>
+
+            </div>
+
+            <button type="submit" class="predict-btn">
+                ✨ Predict My Learning Outcome
+            </button>
+
+        </form>
+
+    </section>
+
+    <h2 class="section-title">
+        🚀 How CAPLS Works
+    </h2>
+
+    <section class="info-grid">
+
+        <div class="info-card">
+            <div class="stat-icon">👨‍🎓</div>
+            <h3>01. Student Profile</h3>
+            <p>
+                Enter your academic and learning-related information.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="stat-icon">🤖</div>
+            <h3>02. Logistic Regression Analysis</h3>
+            <p>
+                The Logistic Regression model analysis student learning.
+            </p>
+        </div>
+
+        <div class="info-card">
+            <div class="stat-icon">🎯</div>
+            <h3>03. Smart Results</h3>
+            <p>
+                Receive a predicted learning outcome and personalized recommendations.
+            </p>
+        </div>
+
+    </section>
+
+</div>
+
+<footer>
+    © 2026 CAPLS | Context-Aware Personalized Learning System
+    <br><br>
+    Intelligent Learning • Personalized Education • Better Outcomes
+</footer>
+
+<script>
+
+const form = document.getElementById("studentForm");
+const quizScore = document.getElementById("quiz_score");
+
+function saveDetails() {
+
+    const details = {};
+
+    Array.from(form.elements).forEach(function(field) {
+
+        if (field.name && field.name !== "quiz_score") {
+            details[field.name] = field.value;
+        }
+
+    });
+
+    localStorage.setItem("studentDetails", JSON.stringify(details));
+}
+
+window.addEventListener("load", function() {
+
+    const saved = JSON.parse(
+        localStorage.getItem("studentDetails") || "{}"
+    );
+
+    Object.keys(saved).forEach(function(key) {
+
+        if (form.elements[key]) {
+            form.elements[key].value = saved[key];
+        }
+
+    });
+
+    const score = localStorage.getItem("quizScore");
+
+    if (score !== null) {
+        quizScore.value = score;
+    }
+
+});
+
+form.addEventListener("input", saveDetails);
+form.addEventListener("change", saveDetails);
+
+document.querySelector(".quiz-btn").addEventListener("click", saveDetails);
+
+form.addEventListener("submit", function() {
+
+    localStorage.removeItem("quizScore");
+    localStorage.removeItem("studentDetails");
+
+});
+
+</script>
+
+</body>
+</html>

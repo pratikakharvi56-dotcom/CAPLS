@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAPLS - Learning Prediction</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f0f4f8;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #243b64;
+        }
+
+        .result {
+            background: #e8f5e9;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            background: #243b64;
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 6px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <h1>Learning Prediction Results</h1>
+
+    {% if prediction %}
+    <div class="result">
+        <h2>Predicted Learning Outcome</h2>
+        <h2>{{ prediction }}</h2>
+
+        <p><strong>Recommended Content:</strong> {{ content }}</p>
+
+        <p><strong>Recommended Difficulty:</strong> {{ difficulty }}</p>
+
+        <p><strong>Study Suggestion:</strong> {{ suggestion }}</p>
+    </div>
+    {% else %}
+    <p>No prediction available yet.</p>
+    {% endif %}
+
+    <a href="/">Back to Student Form</a>
+
+</div>
+</body>
+</html>

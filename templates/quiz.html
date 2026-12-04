@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CAPLS - Personalized Quiz</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #eef3f9;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        h1 {
+            color: #243b64;
+            text-align: center;
+        }
+
+        .question {
+            background: #f5f7fb;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 8px;
+        }
+
+        button {
+            background: #243b64;
+            color: white;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 8px;
+        }
+
+        select {
+            padding: 10px;
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        #result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>CAPLS Interactive Quiz</h1>
+
+    <label><b>Select Quiz Difficulty:</b></label>
+
+    <select id="level" onchange="loadQuiz()">
+        <option value="Easy">Easy</option>
+        <option value="Medium">Medium</option>
+        <option value="Hard">Hard</option>
+    </select>
+
+    <div id="quiz"></div>
+
+    <div style="text-align:center">
+        <button onclick="calculateQuiz()">Submit Quiz</button>
+    </div>
+
+    <div id="result"></div>
+
+</div>
+
+<script>
+
+const questions = {
+
+Easy: [
+    ["What is 5 + 3?", ["6", "8", "10", "12"], 1],
+    ["HTML is used for?", ["Database", "Webpage structure", "Operating system", "Networking"], 1],
+    ["CPU stands for?", ["Central Processing Unit", "Computer Personal Unit", "Control Program Unit", "Central Power Unit"], 0],
+    ["Which language is used for Java programming?", ["Java", "HTML", "CSS", "SQL"], 0],
+    ["DBMS stands for?", ["Database Management System", "Data Basic System", "Digital Base Management", "None"], 0],
+    ["Which is a programming language?", ["Java", "Chrome", "Windows", "Google"], 0],
+    ["What is 10 in binary?", ["1010", "1000", "1111", "1100"], 0],
+    ["Which is an input device?", ["Monitor", "Keyboard", "Printer", "Speaker"], 1],
+    ["RAM is used for?", ["Temporary storage", "Permanent storage", "Printing", "Networking"], 0],
+    ["Which symbol ends a Java statement?", [".", ",", ";", ":"], 2]
+],
+
+Medium: [
+    ["Which concept allows a class to inherit another class?", ["Polymorphism", "Inheritance", "Encapsulation", "Abstraction"], 1],
+    ["Which SQL command retrieves data?", ["INSERT", "UPDATE", "SELECT", "DELETE"], 2],
+    ["Which data structure follows FIFO?", ["Stack", "Queue", "Tree", "Graph"], 1],
+    ["Which sorting algorithm uses divide and conquer?", ["Bubble Sort", "Merge Sort", "Selection Sort", "Insertion Sort"], 1],
+    ["What is the default port for HTTP?", ["21", "25", "80", "443"], 2],
+    ["Which key uniquely identifies a database record?", ["Foreign Key", "Primary Key", "Candidate Value", "Duplicate Key"], 1],
+    ["Which Java keyword creates an object?", ["class", "new", "static", "void"], 1],
+    ["What is the time complexity of binary search?", ["O(n)", "O(log n)", "O(n²)", "O(1)"], 1],
+    ["Which protocol is connection-oriented?", ["UDP", "TCP", "IP", "DNS"], 1],
+    ["Which normal form removes partial dependency?", ["1NF", "2NF", "3NF", "BCNF"], 1]
+],
+
+Hard: [
+    ["Which data structure is commonly used in Dijkstra's algorithm?", ["Stack", "Priority Queue", "Queue", "Linked List"], 1],
+    ["What is the worst-case time complexity of Quick Sort?", ["O(n)", "O(log n)", "O(n log n)", "O(n²)"], 3],
+    ["Which principle hides implementation details?", ["Inheritance", "Encapsulation", "Abstraction", "Polymorphism"], 2],
+    ["Which SQL operation combines rows from tables?", ["JOIN", "DROP", "ALTER", "TRUNCATE"], 0],
+    ["Which algorithm finds a minimum spanning tree?", ["Dijkstra", "Prim's", "Binary Search", "BFS"], 1],
+    ["What is the time complexity of BFS using an adjacency list?", ["O(V + E)", "O(V²)", "O(E²)", "O(log V)"], 0],
+    ["Which memory is volatile?", ["ROM", "SSD", "RAM", "Hard Disk"], 2],
+    ["Which Java feature supports multiple inheritance of type?", ["Classes", "Interfaces", "Constructors", "Packages"], 1],
+    ["Which protocol translates domain names to IP addresses?", ["FTP", "HTTP", "DNS", "SMTP"], 2],
+    ["Which database property ensures a transaction is all-or-nothing?", ["Consistency", "Isolation", "Atomicity", "Durability"], 2]
+]
+
+};
+
+function loadQuiz() {
+
+    let level = document.getElementById("level").value;
+    let quizDiv = document.getElementById("quiz");
+
+    quizDiv.innerHTML = "";
+
+    questions[level].forEach((q, index) => {
+
+        let html = `
+            <div class="question">
+                <p><b>${index + 1}. ${q[0]}</b></p>
+        `;
+
+        q[1].forEach((option, i) => {
+            html += `
+                <label>
+                    <input type="radio" name="q${index}" value="${i}">
+                    ${option}
+                </label><br>
+            `;
+        });
+
+        html += "</div>";
+
+        quizDiv.innerHTML += html;
+    });
+
+    document.getElementById("result").innerHTML = "";
+}
+
+function calculateQuiz() {
+
+    let level = document.getElementById("level").value;
+    let score = 0;
+
+    for (let i = 0; i < 10; i++) {
+
+        let answer = document.querySelector(
+            `input[name="q${i}"]:checked`
+        );
+
+        if (!answer) {
+            alert("Please answer all 10 questions.");
+            return;
+        }
+
+        if (parseInt(answer.value) === questions[level][i][2]) {
+            score++;
+        }
+    }
+
+    let percentage = Math.round((score / 10) * 100);
+
+    localStorage.setItem("quizScore", percentage);
+    localStorage.setItem("quizDifficulty", level);
+
+    document.getElementById("result").innerHTML = `
+        <h2>Quiz Completed!</h2>
+        <p>Difficulty: ${level}</p>
+        <p>Score: ${score}/10</p>
+        <p>Percentage: ${percentage}%</p>
+        <button onclick="goBack()">Use Score in Student Form</button>
+    `;
+}
+
+function goBack() {
+    window.location.href = "/";
+}
+
+window.onload = function() {
+
+    let savedData = JSON.parse(
+        localStorage.getItem("studentData") || "{}"
+    );
+
+    let level = savedData.difficulty_level;
+
+    if (level && questions[level]) {
+        document.getElementById("level").value = level;
+    }
+
+    loadQuiz();
+};
+
+</script>
+
+</body>
+</html>
